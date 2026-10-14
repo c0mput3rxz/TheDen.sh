@@ -1,0 +1,26 @@
+{
+  "name": "c0mput3rxz-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-site personal and ecommerce pages for c0mput3rxz (GitHub Pages + local Node server)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js 8000",
+    "serve": "node server.js 8000"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": [
+    "static-site",
+    "github-pages",
+    "cypherpunk"
+  ],
+  "author": "c0mput3rxz",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/c0mput3rxz/TheDen.sh.git"
+  }
+}

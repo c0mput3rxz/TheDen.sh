@@ -43,14 +43,14 @@ html::before {
 }
 
 .draggable {
-
-    max-width: 350px;
-//max-height: 200px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
     border-radius: 10px;
-//margin: 0 10px 10px 0;
-    float: left;
-
+    margin: 0;
+    position: relative;
 }
+
 .dropdown {
     position: relative;
     display: inline-block;
@@ -150,22 +150,16 @@ html::before {
 
 /*}*/
 body {
-    margin: 40px auto;
-    max-width: 650px;
+    margin: 0 auto;
+    max-width: 100%;
     font-size: 10pt;
-    /*    font-family: "Oswald-light", "Oswald", "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;  */
-//    font-family: "Inconsolata";
     font-family: Inconsolata, "Inconsolata Fallback", "Bitstream Vera Sans Mono", Consolas, Courier, monospace;
     color: white;
     line-height: 14pt;
-    padding-left: 5pt;
-    padding-right: 18pt;
-    padding-top: 15pt;
-    padding-bottom: 100px !important; /* Space for fixed footer */
+    padding: 12px 12px 100px;
     position: relative;
     z-index: 1;
-    /*    background-image: url(/web/20211229071136im_/http://c0mput3rxz.com/images/back2.png);  */
-    /*       background-color: black;   */
+    box-sizing: border-box;
 }
 
 h1 ,p {
@@ -236,21 +230,60 @@ a:active {color: blue; background: rgba(255, 255, 255, 0.1);} /*selected link*/
     /*clear:both;*/
 /*}*/
 
-.move            { cursor: move; }
-
-
-body {
-    padding: 10px;
+.move {
+    cursor: default;
 }
 
 #content {
     position: relative;
     z-index: 1;
-    padding-bottom: 100px !important; /* Space for fixed footer */
+    padding-bottom: 100px !important;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 #cardcontent {
-    padding-bottom: 100px !important; /* Space for fixed footer */
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1em;
+    width: 100%;
+    padding-bottom: 100px !important;
+    align-items: start;
+}
+
+#header {
+    grid-column: 1 / -1;
+}
+
+#cover {
+    display: none;
+}
+
+.draggable.draggable--manifesto {
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 700px) {
+    body {
+        padding: 16px 28px 120px;
+    }
+
+    #content {
+        max-width: 1600px;
+    }
+
+    #cardcontent {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25em;
+    }
+}
+
+@media (min-width: 1100px) {
+    #cardcontent {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5em;
+    }
 }
 
 
@@ -261,26 +294,19 @@ body {
 #card-press,
 #card-manifesto {
     text-decoration: none;
-    padding-left: 10px;
-    padding-right: 10px;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    min-width: 350px;
+    box-sizing: border-box;
+    padding: 10px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     border: 2px solid #009966;
     vertical-align: middle;
-    float: left;
+    float: none;
     font-family: monospace, Inconsolata, "Inconsolata Fallback", "Bitstream Vera Sans Mono", Consolas, Courier;
     color: #009966;
-    /*    line-height: 14pt;
-        padding-left: 40px;
-        padding-right: 40px;
-        padding-top: 65px;
-        padding-bottom: 110px; */
-    margin-left:10px;
-    margin-top:20px;
+    margin: 0;
     background-color: black;
     border-radius: 1px;
-
 }
 
 #card2 {
@@ -372,10 +398,8 @@ body {
     white-space: nowrap;
 }
 
-/* Cypherpunk manifesto (index) */
+/* Cypherpunk manifesto — terminal principle cards */
 .draggable.draggable--manifesto {
-    clear: both;
-    float: left;
     max-width: 100%;
     width: 100%;
     box-sizing: border-box;
@@ -387,111 +411,208 @@ body {
     max-width: 100%;
     width: 100%;
     box-sizing: border-box;
+    color: #009966;
 }
 
 .manifesto-wrap h2 {
-    margin-top: 0;
-    font-size: 1.25rem;
+    margin: 0 0 0.35em;
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+    text-transform: none;
+    color: #00cc88;
+    text-shadow: 0 0 8px rgba(0, 153, 102, 0.35);
+}
+
+.manifesto-wrap h3 {
+    margin: 0.75em 0 0.35em;
+    font-size: 0.95em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #00aa77;
+}
+
+.manifesto-wrap .m-intro,
+.manifesto-wrap > p,
+.manifesto-wrap .principle > p,
+.manifesto-wrap .deep p,
+.manifesto-wrap .tags {
+    color: #009966;
+    background: transparent;
+    box-shadow: none;
 }
 
 .manifesto-wrap .m-intro {
-    font-size: 0.95em;
-    opacity: 0.9;
+    font-size: 0.9em;
+    opacity: 0.85;
+    margin: 0 0 0.75em;
 }
 
 .manifesto-wrap .principle {
-    margin: 1.5em 0 2em;
-    padding-left: 0.75em;
-    border-left: 2px solid #009966;
+    margin: 1.75em 0;
+    padding: 1em 1em 1em 1.1em;
+    border: 1px solid rgba(0, 153, 102, 0.55);
+    border-left: 3px solid #00cc88;
+    background:
+        linear-gradient(90deg, rgba(0, 153, 102, 0.08), transparent 42%),
+        rgba(0, 0, 0, 0.55);
+    box-shadow: inset 0 0 24px rgba(0, 153, 102, 0.06);
 }
 
 .manifesto-wrap .principle-num {
     display: block;
-    font-size: 0.85em;
-    opacity: 0.75;
-    margin-bottom: 0.25em;
+    font-size: 0.8em;
+    opacity: 0.7;
+    margin-bottom: 0.2em;
+    letter-spacing: 0.12em;
+    color: #66cc99;
 }
 
 .manifesto-wrap .principle-title {
     display: block;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.5em;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.65em;
+    font-size: 1.05em;
+    color: #00ffaa;
+    text-shadow: 0 0 6px rgba(0, 255, 170, 0.2);
 }
 
 .manifesto-wrap .original {
     margin: 0.75em 0;
-    padding: 0.6em 0.75em;
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(0, 153, 102, 0.45);
+    padding: 0.75em 0.9em;
+    background: rgba(0, 20, 12, 0.85);
+    border: 1px dashed rgba(0, 153, 102, 0.55);
     font-style: italic;
+    color: #7dcea0;
+    line-height: 1.45;
 }
 
 .manifesto-wrap .original cite {
     display: block;
-    margin-top: 0.5em;
+    margin-top: 0.6em;
     font-style: normal;
-    font-size: 0.9em;
+    font-size: 0.8em;
+    opacity: 0.85;
 }
 
-.manifesto-wrap .btn-row {
-    margin: 0.6em 0 0.25em;
+.manifesto-wrap a:link,
+.manifesto-wrap a:visited {
+    color: #00ffaa;
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
-.manifesto-wrap .btn-row a {
-    margin-right: 1em;
+.manifesto-wrap a:hover,
+.manifesto-wrap a:active {
+    color: #fff;
+    background: #009966;
     text-decoration: none;
 }
 
+.manifesto-wrap .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em 0.85em;
+    margin: 0.75em 0 0.35em;
+}
+
+.manifesto-wrap .btn-row a:link,
+.manifesto-wrap .btn-row a:visited {
+    display: inline-block;
+    padding: 0.2em 0.55em;
+    margin: 0;
+    text-decoration: none;
+    border: 1px solid #009966;
+    background: rgba(0, 0, 0, 0.7);
+    color: #00cc88;
+    letter-spacing: 0.04em;
+    font-size: 0.9em;
+}
+
+.manifesto-wrap .btn-row a:hover,
 .manifesto-wrap .btn-row a.active {
-    color: #6fc;
+    background: #009966;
+    color: #000;
+    border-color: #00ffaa;
 }
 
 .manifesto-wrap .deep {
     display: none;
-    margin-top: 0.75em;
-    padding-top: 0.75em;
-    border-top: 1px dashed rgba(0, 153, 102, 0.4);
+    margin-top: 0.85em;
+    padding: 0.85em 0.9em;
+    border: 1px solid rgba(0, 153, 102, 0.35);
+    background: rgba(0, 40, 28, 0.45);
 }
 
 .manifesto-wrap .deep.open {
     display: block;
+    animation: manifesto-open 0.22s ease-out;
+}
+
+@keyframes manifesto-open {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .manifesto-wrap .deep ul {
-    margin: 0.35em 0 0.75em 1.25em;
+    margin: 0.35em 0 0.75em 1.15em;
     padding: 0;
 }
 
+.manifesto-wrap .deep li {
+    margin: 0.25em 0;
+    color: #009966;
+}
+
 .manifesto-wrap .conn-row {
-    margin-top: 0.75em;
-    font-size: 0.9em;
+    margin-top: 0.85em;
+    font-size: 0.85em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35em 0.65em;
 }
 
 .manifesto-wrap .conn-row .lbl {
-    opacity: 0.7;
-    margin-right: 0.35em;
+    opacity: 0.65;
+    color: #66aa88;
 }
 
-.manifesto-wrap .conn-row a {
-    margin-right: 0.65em;
+.manifesto-wrap .conn-row a:link,
+.manifesto-wrap .conn-row a:visited {
+    text-decoration: none;
+    border-bottom: 1px dotted #009966;
+    background: transparent;
+    color: #66cc99;
 }
 
 .manifesto-wrap .tags {
-    margin-top: 0.5em;
-    font-size: 0.85em;
-    opacity: 0.85;
+    margin-top: 0.65em;
+    font-size: 0.8em;
+    letter-spacing: 0.03em;
+    opacity: 0.9;
 }
 
 .manifesto-wrap .tags .h {
-    color: #009966;
+    color: #00ffaa;
     font-weight: 700;
 }
 
 .manifesto-wrap hr {
     border: none;
-    border-top: 1px solid rgba(0, 153, 102, 0.5);
-    margin: 1.5em 0;
+    border-top: 1px solid rgba(0, 153, 102, 0.45);
+    margin: 1.75em 0;
+}
+
+@media (min-width: 700px) {
+    .manifesto-wrap .principle {
+        padding: 1.15em 1.25em 1.15em 1.35em;
+    }
+
+    .manifesto-wrap .principle-title {
+        font-size: 1.1em;
+    }
 }
 
 
